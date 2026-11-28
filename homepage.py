@@ -379,15 +379,17 @@ def about(h):
 
 # ---------- FAQ ----------
 def faq_section(h):
-    art = (h.par("arch", "indigo", "left:4%;top:8%", "34%", 0)
-           + h.par("circ", "coral", "left:38%;top:42%", "24%", 0)
-           + h.par("quarter", "sun", "left:6%;top:56%", "22%", 0)
-           + h.par("semi", "leaf", "left:46%;top:8%", "30%", 0))
     return f"""
 <section class="sec"><div class="wrap faq-grid">
   <div class="faq-head">
-    <h2 class="h2" data-kinetic>Questions</h2>
-    <div class="faq-art" aria-hidden="true">{art}</div>
+    <p class="faq-eyebrow"><i aria-hidden="true"></i>FAQs</p>
+    <h2 class="h2 faq-h" data-kinetic>Frequently Asked Questions</h2>
+    <div class="faq-card">
+      <img class="faq-face" src="assets/img/oc-portrait.png" alt="Illustrated portrait" width="320" height="320" loading="lazy">
+      <h3>Book a free consultation</h3>
+      <p>Have a question that isn't answered here? Talk to us before you decide anything. No payment, no obligation.</p>
+      {h.btn("Book a Free Consultation")}
+    </div>
   </div>
   {h.faq(h.FAQ_HOME)}
 </div></section>"""
