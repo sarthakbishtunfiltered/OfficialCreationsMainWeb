@@ -6,6 +6,7 @@
 <title>About | Official Creations</title>
 <meta name="description" content="Official Creations is a growing technology company helping businesses build scalable digital and operational foundations.">
 <meta name="theme-color" content="#FCF9F2">
+
 <meta property="og:title" content="About | Official Creations">
 <meta property="og:description" content="Official Creations is a growing technology company helping businesses build scalable digital and operational foundations.">
 <meta property="og:type" content="website">
@@ -39,13 +40,13 @@
   <div class="nav-bar">
     <a class="logo" href="index.html" aria-label="Official Creations, home"><img src="assets/img/oc-logo.png" alt="" width="280" height="336"><small>Official Creations</small></a>
     <div class="nav-right">
-      <a class="nav-book" href="book.html" data-book>Book</a>
+      <a class="nav-book" href="book-consultation.html" data-book>Book</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
     </div>
     <nav id="nav-links" class="nav-links" aria-label="Main">
-      <a href="index.html">Home</a><a href="ecosystem.html">Our Ecosystem</a><a href="digital-presence.html">Digital Presence</a><a href="business-operations.html">Business Operations</a><a href="products.html">Products</a><a href="about.html" aria-current="page">About</a>
+      <a href="index.html">Home</a><a href="ecosystem.html">Our Ecosystem</a><a href="services.html">Pricing</a><a href="about.html" aria-current="page">About</a>
       <a class="nav-chat" href="https://wa.me/919711925052" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Chat</span></a>
-      <a class="nav-cta" href="book.html" data-book>Book a Consultation</a>
+      <a class="nav-cta" href="book-consultation.html" data-book>Book a Consultation</a>
     </nav>
   </div>
 </header>
@@ -81,7 +82,7 @@
   <div class="wrap">
     <h2>Tell us about your business.</h2>
     <p class="lede">A first conversation to understand where your business is and where it could go. Not a sales pitch.</p>
-    <div class="cta-row"><a class="btn" href="book.html" data-book><span>Book a Consultation</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <div class="cta-row"><a class="btn" href="book-consultation.html" data-book><span>Book a Free Consultation</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
@@ -96,8 +97,9 @@
         <li><a href="products.html">Products</a></li><li><a href="about.html">About</a></li></ul></div>
       <div><h4>Services</h4><ul>
         <li><a href="digital-presence.html">Digital Presence</a></li>
-        <li><a href="business-operations.html">Business Operations</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="book.html" data-book>Book a Consultation</a></li><li><a href="https://wa.me/919711925052" target="_blank" rel="noopener">Chat on WhatsApp</a></li><li><a href="mailto:officialcreations.online@gmail.com">Email us</a></li></ul></div>
+        <li><a href="business-operations.html">Business Operations</a></li>
+        <li><a href="services.html">Pricing</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="book-consultation.html" data-book>Book a Free Consultation</a></li><li><a href="https://wa.me/919711925052" target="_blank" rel="noopener">Chat on WhatsApp</a></li><li><a href="mailto:officialcreations.online@gmail.com">Email us</a></li></ul></div>
     </div>
     <div class="foot-legal"><span>&copy; <span id="yr">2026</span> Official Creations &middot; All rights reserved</span><nav class="foot-legal-links" aria-label="Legal"><span>Legal</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav></div>
   </div></div>
@@ -105,17 +107,18 @@
 <dialog id="book-sheet" class="sheet" aria-labelledby="sheet-title">
   <div class="sheet-in">
     <button class="sheet-x" type="button" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
-    <h2 id="sheet-title">Book a Consultation</h2>
+    <h2 id="sheet-title">Book a Free Consultation</h2>
     <p class="muted">A conversation about where your business is and where it could go. Not a pitch.</p>
     <div class="sheet-quick"><a class="btn" href="https://calendar.app.google/PonRCgVgWVxbKvs17" target="_blank" rel="noopener"><span>Pick a time</span><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></a><a class="btn ghost" href="https://wa.me/919711925052" target="_blank" rel="noopener"><span>Chat on WhatsApp</span><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></a></div><p class="sheet-or">Or suggest a time and we will confirm by email.</p>
     <form class="consult" id="s-form" data-to="officialcreations.online@gmail.com,sarthakbishtunfiltered@gmail.com" data-public="officialcreations.online@gmail.com">
-      <div class="field-row"><div class="field"><label for="s-name">Your name</label><input id="s-name" name="name" required autocomplete="name"></div><div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email" required autocomplete="email"></div></div>
-      <div class="field-row"><div class="field"><label for="s-business">Business name</label><input id="s-business" name="business" required autocomplete="organization"></div><div class="field"><label for="s-site">Website or social page <span>(optional)</span></label><input id="s-site" name="site"></div></div><div class="field"><label for="s-interest">What are you looking for?</label><select id="s-interest" name="interest"><option>A website or better online presence</option><option>Better systems and automation</option><option>Both</option><option>Not sure yet</option></select></div>
-      <div class="field"><label for="s-suggest">Suggest a time <span>(optional, your local time)</span></label><input id="s-suggest" name="suggest" type="datetime-local"></div>
-      <div class="field"><label for="s-challenge">What's getting in the way?</label><textarea id="s-challenge" name="challenge" required></textarea></div>
-      <button class="btn" type="submit"><span>Request a consultation</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <div class="field-row"><div class="field"><label for="s-name">Full name</label><input id="s-name" name="name" required autocomplete="name"></div><div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email" required autocomplete="email"></div></div>
+      <div class="field-row"><div class="field"><label for="s-phone">Phone number</label><input id="s-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel"></div><div class="field"><label for="s-business">Business or brand</label><input id="s-business" name="business" required autocomplete="organization"></div></div><div class="field-row"><div class="field"><label for="s-site">Website <span>(optional)</span></label><input id="s-site" name="site" autocomplete="url"></div><div class="field"><label for="s-interest">Interested category</label><select id="s-interest" name="interest"><option value="digital-presence">Digital Presence</option><option value="business-operations">Business Operations</option><option value="internal-tools">Internal Tools</option><option value="products">Products</option><option value="not-sure">Not sure yet</option></select></div></div>
+      <div class="field"><label for="s-suggest">Preferred date and time <span>(optional, your local time)</span></label><input id="s-suggest" name="suggest" type="datetime-local"></div>
+      <div class="field"><label for="s-challenge">What do you need help with?</label><textarea id="s-challenge" name="challenge" required></textarea></div>
+      <input type="hidden" name="intent" value="consultation">
+      <button class="btn" type="submit"><span>Book my free consultation</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       <p class="form-msg" role="status"></p>
-      <p class="form-note">Sending opens your email app with this message ready to go.</p>
+      <p class="form-note">Free. No payment and no obligation to buy.</p>
     </form>
   </div>
 </dialog>

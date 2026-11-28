@@ -59,9 +59,9 @@ def edge(pos):
             f'<path d="{EDGE_PATH}"/></svg>')
 
 
-def btn(label, href="book.html", ghost=False):
+def btn(label, href="book-consultation.html", ghost=False):
     cls = "btn ghost" if ghost else "btn"
-    book = " data-book" if href == "book.html" else ""
+    book = " data-book" if href == "book-consultation.html" else ""
     return f'<a class="{cls}" href="{href}"{book}><span>{label}</span>{ico("arrow")}</a>'
 
 
@@ -92,9 +92,7 @@ def par(kind, color, pos, width, rot=0, speed=None, cls=""):
 NAV = [
     ("index.html", "Home", "home"),
     ("ecosystem.html", "Our Ecosystem", "ecosystem"),
-    ("digital-presence.html", "Digital Presence", "digital"),
-    ("business-operations.html", "Business Operations", "ops"),
-    ("products.html", "Products", "products"),
+    ("services.html", "Pricing", "pricing"),
     ("about.html", "About", "about"),
 ]
 
@@ -111,13 +109,13 @@ def header(key):
   <div class="nav-bar">
     <a class="logo" href="index.html" aria-label="Official Creations, home"><img src="assets/img/oc-logo.png" alt="" width="280" height="336"><small>Official Creations</small></a>
     <div class="nav-right">
-      <a class="nav-book" href="book.html" data-book>Book</a>
+      <a class="nav-book" href="book-consultation.html" data-book>Book</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
     </div>
     <nav id="nav-links" class="nav-links" aria-label="Main">
       {items}
       {chat}
-      <a class="nav-cta" href="book.html" data-book{cta_cur}>Book a Consultation</a>
+      <a class="nav-cta" href="book-consultation.html" data-book{cta_cur}>Book a Consultation</a>
     </nav>
   </div>
 </header>"""
@@ -130,7 +128,7 @@ def footer():
     socials = "".join(
         f'<li><a href="{esc(u)}" rel="noopener">{esc(n)}</a></li>' for n, u in CFG["socials"].items() if u
     )
-    contact = f'<li><a href="book.html" data-book>Book a Consultation</a></li>{wa_li}{email_li}{socials}'
+    contact = f'<li><a href="book-consultation.html" data-book>Book a Free Consultation</a></li>{wa_li}{email_li}{socials}'
     deco = (par("diamond", "sun", "right:-1.6rem;top:-1.6rem", "clamp(5rem,12vw,9rem)")
             + par("circ", "coral", "right:9%;bottom:-1.2rem", "clamp(2.6rem,5vw,4rem)"))
     return f"""<footer class="foot">
@@ -143,7 +141,8 @@ def footer():
         <li><a href="products.html">Products</a></li><li><a href="about.html">About</a></li></ul></div>
       <div><h4>Services</h4><ul>
         <li><a href="digital-presence.html">Digital Presence</a></li>
-        <li><a href="business-operations.html">Business Operations</a></li></ul></div>
+        <li><a href="business-operations.html">Business Operations</a></li>
+        <li><a href="services.html">Pricing</a></li></ul></div>
       <div><h4>Contact</h4><ul>{contact}</ul></div>
     </div>
     <div class="foot-legal"><span>&copy; <span id="yr">2026</span> Official Creations &middot; All rights reserved</span><nav class="foot-legal-links" aria-label="Legal"><span>Legal</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav></div>
@@ -166,32 +165,37 @@ def chat_link(ghost=True):
     return f'<a class="{cls}" href="{WA}" target="_blank" rel="noopener"><span>Chat on WhatsApp</span>{ico("chat")}</a>'
 
 
+def cat_options():
+    opts = "".join(f'<option value="{esc(c["id"])}">{esc(c.get("short", c["name"]))}</option>' for c in CFG["catalogue"]["categories"])
+    return opts + '<option value="not-sure">Not sure yet</option>'
+
+
 def consult_form(p, mini=False):
     pub = CFG["contact_email"]
     name_email = (
         f'<div class="field-row">'
-        f'<div class="field"><label for="{p}-name">Your name</label><input id="{p}-name" name="name" required autocomplete="name"></div>'
+        f'<div class="field"><label for="{p}-name">Full name</label><input id="{p}-name" name="name" required autocomplete="name"></div>'
         f'<div class="field"><label for="{p}-email">Email</label><input id="{p}-email" name="email" type="email" required autocomplete="email"></div>'
         f'</div>'
     )
     full = "" if mini else (
-        f'<div class="field-row"><div class="field"><label for="{p}-business">Business name</label><input id="{p}-business" name="business" required autocomplete="organization"></div>'
-        f'<div class="field"><label for="{p}-site">Website or social page <span>(optional)</span></label><input id="{p}-site" name="site"></div></div>'
-        f'<div class="field"><label for="{p}-interest">What are you looking for?</label>'
-        f'<select id="{p}-interest" name="interest">'
-        f'<option>A website or better online presence</option><option>Better systems and automation</option>'
-        f'<option>Both</option><option>Not sure yet</option></select></div>'
+        f'<div class="field-row"><div class="field"><label for="{p}-phone">Phone number</label><input id="{p}-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel"></div>'
+        f'<div class="field"><label for="{p}-business">Business or brand</label><input id="{p}-business" name="business" required autocomplete="organization"></div></div>'
+        f'<div class="field-row"><div class="field"><label for="{p}-site">Website <span>(optional)</span></label><input id="{p}-site" name="site" autocomplete="url"></div>'
+        f'<div class="field"><label for="{p}-interest">Interested category</label>'
+        f'<select id="{p}-interest" name="interest">{cat_options()}</select></div></div>'
     )
-    suggest = (f'<div class="field"><label for="{p}-suggest">Suggest a time <span>(optional, your local time)</span></label>'
+    suggest = (f'<div class="field"><label for="{p}-suggest">Preferred date and time <span>(optional, your local time)</span></label>'
                f'<input id="{p}-suggest" name="suggest" type="datetime-local"></div>')
     return f"""<form class="consult{" mini" if mini else ""}" id="{p}-form" data-to="{esc(RECIPIENTS)}" data-public="{esc(pub)}">
       {name_email}
       {full}
       {suggest}
-      <div class="field"><label for="{p}-challenge">What's getting in the way?</label><textarea id="{p}-challenge" name="challenge" required></textarea></div>
-      <button class="btn" type="submit"><span>Request a consultation</span>{ico("arrow")}</button>
+      <div class="field"><label for="{p}-challenge">What do you need help with?</label><textarea id="{p}-challenge" name="challenge" required></textarea></div>
+      <input type="hidden" name="intent" value="consultation">
+      <button class="btn" type="submit"><span>Book my free consultation</span>{ico("arrow")}</button>
       <p class="form-msg" role="status"></p>
-      <p class="form-note">Sending opens your email app with this message ready to go.</p>
+      <p class="form-note">Free. No payment and no obligation to buy.</p>
     </form>"""
 
 
@@ -201,7 +205,7 @@ def booking_sheet():
     return f"""<dialog id="book-sheet" class="sheet" aria-labelledby="sheet-title">
   <div class="sheet-in">
     <button class="sheet-x" type="button" aria-label="Close" data-close>{ico("close")}</button>
-    <h2 id="sheet-title">Book a Consultation</h2>
+    <h2 id="sheet-title">Book a Free Consultation</h2>
     <p class="muted">A conversation about where your business is and where it could go. Not a pitch.</p>
     {quick_html}
     {consult_form("s")}
@@ -209,10 +213,15 @@ def booking_sheet():
 </dialog>"""
 
 
-def page(fname, key, title, desc, body, home=False):
-    sheet = "" if key == "book" else booking_sheet()
+API_URL = CFG.get("api", {}).get("base_url", "").strip().rstrip("/")
+API_META = f'<meta name="oc-api" content="{esc(API_URL)}">' if API_URL else ""
+
+
+def page(fname, key, title, desc, body, home=False, shop=False):
+    sheet = "" if key in ("book", "checkout") else booking_sheet()
     extra_css = '<link rel="stylesheet" href="assets/css/home.css">\n' if home else ""
     extra_js = '<script src="assets/js/home.js" defer></script>\n' if home else ""
+    shop_js = '<script src="assets/js/shop.js" defer></script>\n' if shop else ""
     doc = f"""<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -221,6 +230,7 @@ def page(fname, key, title, desc, body, home=False):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#FCF9F2">
+{API_META}
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
@@ -240,7 +250,7 @@ def page(fname, key, title, desc, body, home=False):
 {footer()}
 {sheet}
 <script src="assets/js/oc.js" defer></script>
-{extra_js}</body>
+{extra_js}{shop_js}</body>
 </html>
 """
     (ROOT / fname).write_text(doc, encoding="utf-8")
@@ -251,7 +261,7 @@ def final_cta(text="Tell us about your business."):
   <div class="wrap">
     <h2>{text}</h2>
     <p class="lede">A first conversation to understand where your business is and where it could go. Not a sales pitch.</p>
-    <div class="cta-row">{btn("Book a Consultation")}</div>
+    <div class="cta-row">{btn("Book a Free Consultation")}</div>
   </div>
 </section>"""
 
@@ -610,8 +620,8 @@ def book():
         sched = f'<div class="cta-row" style="margin-bottom:1.2rem">{chat_link()}</div>'
     body = f"""
 <section class="page-hero"><div class="wrap">
-  <h1>Let's understand your business first.</h1>
-  <p class="lede">A consultation is a conversation about where you are and where you could go. Not a pitch.</p>
+  <h1>Book a free consultation.</h1>
+  <p class="lede">A conversation about where you are and where you could go. Free, with no obligation to buy.</p>
 </div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap book">
@@ -632,8 +642,135 @@ def book():
   </div>
 </div></section>
 """
-    page("book.html", "book", "Book a Consultation | Official Creations",
-         "Book a consultation with Official Creations to review your business, your digital presence and where you could scale.", body)
+    page("book-consultation.html", "book", "Book a Free Consultation | Official Creations",
+         "Book a free consultation with Official Creations to review your business, your digital presence and where you could scale.", body)
+
+
+
+# ---------- Services & pricing, checkout ----------
+CAT = CFG["catalogue"]
+CATS = CAT["categories"]
+
+
+def money(n):
+    return f"\u20b9{int(n):,}"
+
+
+def billing_text():
+    return CAT.get("billing", "").strip()
+
+
+def catalogue_json():
+    data = {
+        "currency": CAT["currency"], "billing": billing_text(),
+        "payments": bool(CFG.get("payments", {}).get("enabled")) and bool(API_URL),
+        "pay_origin": CFG.get("payments", {}).get("pay_url", ""),
+        "api": API_URL, "to": RECIPIENTS, "public": CFG["contact_email"],
+        "categories": [{k: c[k] for k in ("id", "name", "price", "services")} | {"short": c.get("short", c["name"])} for c in CATS],
+    }
+    return '<script type="application/json" id="oc-catalogue">' + json.dumps(data).replace("</", "<\\/") + "</script>"
+
+
+def services():
+    bill = billing_text()
+    cards = []
+    for c in CATS:
+        items = "".join(f"<li>{esc(s)}</li>" for s in c["services"])
+        per = f'<span class="per">{esc(bill)}</span>' if bill else ""
+        cards.append(f"""<article class="cat {c["tone"]}" id="{c["id"]}">
+      <div class="cat-top"><span class="cat-ico">{ico(c["icon"])}</span><div><h3>{esc(c["name"])}</h3><p class="cat-desc">{esc(c["description"])}</p></div></div>
+      <p class="price"><span class="price-l">Category price</span><strong>{money(c["price"])}</strong>{per}</p>
+      <details class="cat-list"><summary>What's included in this category</summary><ul>{items}</ul></details>
+      <div class="cat-cta">
+        <a class="btn" href="book-consultation.html?category={c["id"]}"><span>Book a Free Consultation</span>{ico("arrow")}</a>
+        <a class="btn ghost" href="checkout.html?category={c["id"]}"><span>Get Started</span>{ico("arrow")}</a>
+      </div></article>""")
+    body = f"""
+<section class="page-hero"><div class="wrap">
+  <h1>Explore freely. Pay only when you decide to buy.</h1>
+  <p class="lede">Four categories, one connected system. Talk to us for free first, or get started when you already know what you need.</p>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap">
+  <div class="lanes">
+    <div class="lane free"><span class="lane-tag">Free consultation</span><strong class="lane-price">{money(0)}</strong>
+      <p>Tell us about your business and we'll talk it through. No booking fee, no payment, no obligation to buy.</p>
+      <a class="link" href="book-consultation.html">Book a Free Consultation {ico("arrow")}</a></div>
+    <div class="lane paid"><span class="lane-tag">Paid purchase</span><strong class="lane-price">Only when you buy</strong>
+      <p>Choose a category and service, review the price and your order, then continue. No account is needed.</p>
+      <a class="link" href="checkout.html">Get Started {ico("arrow")}</a></div>
+  </div>
+  <div class="cat-grid">{''.join(cards)}</div>
+  <p class="note">These are the current category prices. Custom projects are quoted individually: <a class="link" href="book-consultation.html?intent=quote">Request a quotation {ico("arrow")}</a></p>
+</div></section>
+{final_cta("Not sure which category fits?")}
+"""
+    page("services.html", "pricing", "Services and Pricing | Official Creations",
+         "Official Creations service categories and prices. Free consultations, and guest checkout when you decide to buy.", body)
+
+
+def checkout():
+    cat_radios = "".join(
+        f'<label class="choice {c["tone"]}"><input type="radio" name="category" value="{c["id"]}" required>'
+        f'<span><strong>{esc(c.get("short", c["name"]))}</strong><em>{money(c["price"])}</em></span></label>'
+        for c in CATS
+    )
+    pol = CFG.get("policies", {})
+    refund = pol.get("refund", "").strip()
+    cancel = pol.get("cancellation", "").strip()
+    if refund or cancel:
+        policy = "".join(f"<h4>{t}</h4><p>{esc(x)}</p>" for t, x in (("Refund policy", refund), ("Cancellation policy", cancel)) if x)
+    else:
+        policy = '<p><strong>Refund and cancellation policy: to be published before payments open.</strong></p>'
+    live = bool(CFG.get("payments", {}).get("enabled")) and bool(API_URL)
+    note = ("" if live else '<p class="pay-note">Online payment is not open yet. For now this sends us your order details by email so we can confirm everything with you. Nothing is charged.</p>')
+    cta = "Proceed to payment" if live else "Send my order request"
+    body = f"""
+<section class="page-hero"><div class="wrap">
+  <h1>Get started.</h1>
+  <p class="lede">Choose a category and service, check the price, and continue. No account needed. Want to talk first? <a class="link" href="book-consultation.html">Book a free consultation {ico("arrow")}</a></p>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap checkout">
+  <form class="consult co-form" id="co-form" novalidate>
+    <fieldset class="co-step"><legend>1. Category</legend><div class="choices" id="co-cats">{cat_radios}</div></fieldset>
+    <fieldset class="co-step"><legend>2. Service</legend><div class="choices services" id="co-services" aria-live="polite"><p class="muted">Choose a category first.</p></div></fieldset>
+    <fieldset class="co-step"><legend>3. Your details</legend>
+      <div class="field-row"><div class="field"><label for="co-name">Full name</label><input id="co-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="co-email">Email</label><input id="co-email" name="email" type="email" required autocomplete="email"></div></div>
+      <div class="field-row"><div class="field"><label for="co-phone">Phone number</label><input id="co-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel"></div>
+      <div class="field"><label for="co-business">Business name</label><input id="co-business" name="business" required autocomplete="organization"></div></div>
+      <div class="field"><label for="co-req">Project requirements</label><textarea id="co-req" name="requirements" required></textarea></div>
+    </fieldset>
+    <div class="policy"><h3>Before you continue</h3>{policy}</div>
+    <label class="agree"><input type="checkbox" name="terms" required><span>I accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a>, the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and the refund and cancellation policy above.</span></label>
+    {note}
+    <button class="btn" type="submit" id="co-submit"><span>{cta}</span>{ico("arrow")}</button>
+    <p class="form-msg" role="status"></p>
+  </form>
+  <aside class="summary" aria-label="Order summary"><h2 class="h3">Order summary</h2>
+    <dl>
+      <div><dt>Category</dt><dd id="sum-cat">Not chosen</dd></div>
+      <div><dt>Service</dt><dd id="sum-svc">Not chosen</dd></div>
+      <div><dt>Price</dt><dd id="sum-price">&ndash;</dd></div>
+      <div class="total"><dt>Total payable</dt><dd id="sum-total">&ndash;</dd></div>
+    </dl>
+    <p class="sum-note" id="sum-note">Prices are confirmed against our catalogue when your order is processed. Custom projects are quoted individually.</p>
+    <p class="sum-free">Just exploring? <a class="link" href="book-consultation.html">A consultation is free {ico("arrow")}</a></p>
+  </aside>
+  {catalogue_json()}
+</div></section>
+"""
+    page("checkout.html", "checkout", "Get Started | Official Creations",
+         "Guest checkout for Official Creations services. No account needed.", body, shop=True)
+
+
+def redirect_stub():
+    (ROOT / "book.html").write_text(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Book a Free Consultation | Official Creations</title>'
+        '<meta http-equiv="refresh" content="0; url=book-consultation.html"><link rel="canonical" href="book-consultation.html">'
+        '<meta name="robots" content="noindex"></head><body><p><a href="book-consultation.html">Book a free consultation</a></p></body></html>',
+        encoding="utf-8")
 
 
 # ---------- Legal: Terms of Service (content/terms-of-service.md) ----------
@@ -745,6 +882,6 @@ if __name__ == "__main__":
     import sys
     import homepage
     homepage.build(sys.modules[__name__])
-    for fn in (ecosystem, digital, ops, products, about, book, terms, privacy):
+    for fn in (ecosystem, digital, ops, products, services, about, book, checkout, terms, privacy, redirect_stub):
         fn()
-    print("Built 9 pages.")
+    print("Built 12 pages.")

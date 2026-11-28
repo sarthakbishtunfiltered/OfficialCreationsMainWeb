@@ -84,7 +84,7 @@
   });
 
   /* Booking sheet: every "Book a Consultation" link opens the form directly.
-     Without dialog support, or without JavaScript, the link goes to book.html. */
+     Without dialog support, or without JavaScript, the link goes to book-consultation.html. */
   var sheet = document.getElementById("book-sheet");
   var lastTrigger = null;
   var canSheet = !!(sheet && typeof sheet.showModal === "function");
@@ -113,6 +113,17 @@
   var closers = [];
   function closeAll(except) { closers.forEach(function (c) { if (c !== except) c(); }); }
   document.addEventListener("click", function (e) { closers.forEach(function (c) { c(e.target); }); });
+
+  /* Links like book-consultation.html?category=digital-presence preselect the category. */
+  var qs = new URLSearchParams(location.search);
+  document.querySelectorAll('select[name="interest"]').forEach(function (sel) {
+    var want = qs.get("category");
+    if (want) Array.prototype.forEach.call(sel.options, function (o, i) { if (o.value === want) sel.selectedIndex = i; });
+  });
+  if (qs.get("intent") === "quote") {
+    document.querySelectorAll('form.consult input[name="intent"]').forEach(function (i) { i.value = "quotation"; });
+    document.querySelectorAll(".page-hero h1").forEach(function (h) { if (document.body.getAttribute("data-page") === "book") h.textContent = "Request a quotation."; });
+  }
 
   document.querySelectorAll(".field select").forEach(function (sel) {
     var field = sel.parentNode, id = sel.id;
@@ -308,8 +319,10 @@
     label();
   });
 
-  /* Consultation forms: open a prefilled email. No backend. */
-  document.querySelectorAll("form.consult").forEach(function (form) {
+  /* Consultation forms. With a backend configured (meta oc-api) the request is sent to it; otherwise it opens a prefilled email. */
+  var apiMeta = document.querySelector('meta[name="oc-api"]');
+  var API = apiMeta ? apiMeta.getAttribute("content") : "";
+  document.querySelectorAll("form.consult:not(.co-form)").forEach(function (form) {
     var msg = form.querySelector(".form-msg");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -319,19 +332,39 @@
       var val = function (k, fallback) { var v = d.get(k); return v ? String(v) : (fallback || ""); };
       var suggest = val("suggest");
       var sm = suggest.match(/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);
+      var human = suggest;
       if (sm) {
         var sd = new Date(+sm[1], +sm[2] - 1, +sm[3]), sh = +sm[4];
-        suggest = sd.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " at " + ((sh + 11) % 12 + 1) + ":" + sm[5] + " " + (sh < 12 ? "AM" : "PM") + " (their local time)";
-      } else { suggest = suggest.replace("T", " at "); }
+        human = sd.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " at " + ((sh + 11) % 12 + 1) + ":" + sm[5] + " " + (sh < 12 ? "AM" : "PM") + " (their local time)";
+      } else { human = suggest.replace("T", " at "); }
+      var sel = form.querySelector('select[name="interest"]');
+      var catName = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].text : "-";
+      var quote = val("intent") === "quotation";
+
+      if (API) {
+        var btn = form.querySelector('button[type="submit"]'); btn.disabled = true;
+        msg.textContent = "Booking…"; msg.classList.add("show");
+        fetch(API + "/consultations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+          name: val("name"), email: val("email"), phone: val("phone"), business: val("business"), website: val("site"),
+          category: val("interest"), requirements: val("challenge"), preferred_datetime: sm ? suggest : "",
+          timezone: (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || "", type: quote ? "quotation" : "consultation"
+        }) }).then(function (r) { if (!r.ok) throw new Error("bad status"); return r.json(); })
+          .then(function (res) { msg.textContent = res.message || "Thanks. We have your request and will confirm by email."; form.reset(); btn.disabled = false; })
+          .catch(function () { btn.disabled = false; msg.textContent = "We couldn't send that just now. Please try again, or email us at " + pub + "."; });
+        return;
+      }
+
       var lines = [
+        quote ? "QUOTATION REQUEST" : "FREE CONSULTATION REQUEST", "",
         "Name: " + val("name"),
-        "Business: " + val("business", "-"),
         "Email: " + val("email"),
-        "Website or social page: " + val("site", "-"),
-        "Interested in: " + val("interest", "-"),
-        "Suggested time: " + (suggest || "-"),
+        "Phone: " + val("phone", "-"),
+        "Business: " + val("business", "-"),
+        "Website: " + val("site", "-"),
+        "Interested category: " + catName,
+        "Preferred date and time: " + (human || "-"),
         "",
-        "Where the business is today and what's getting in the way:",
+        "Requirements:",
         val("challenge")
       ];
       if (!to || to.indexOf("REPLACE_ME") !== -1) {
@@ -339,7 +372,7 @@
         msg.classList.add("show");
         return;
       }
-      var subject = "Consultation request: " + (val("business") || val("name"));
+      var subject = (quote ? "Quotation request: " : "Free consultation request: ") + (val("business") || val("name"));
       window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
       msg.textContent = "Your email app should open with the message ready to send. If nothing opens, email us at " + pub + ".";
       msg.classList.add("show");

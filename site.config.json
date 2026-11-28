@@ -57,5 +57,99 @@
     "legal_operator": "",
     "registered_name": "",
     "business_address": ""
+  },
+  "api": {
+    "base_url": "",
+    "_help": "Backend base URL, e.g. https://api.officialcreations.online. Leave empty until the backend exists; forms then fall back to email."
+  },
+  "payments": {
+    "enabled": false,
+    "pay_url": "https://pay.officialcreations.online",
+    "_help": "Keep enabled false until the payment subdomain, backend verification and the refund/cancellation policy are live."
+  },
+  "policies": {
+    "refund": "",
+    "cancellation": "",
+    "_help": "Plain-text refund and cancellation policy shown before checkout. Empty shows a visible 'to be published' notice."
+  },
+  "catalogue": {
+    "currency": "INR",
+    "billing": "",
+    "billing_help": "Billing frequency is not finalised. Leave empty to show no frequency; later e.g. 'one-time' or 'per month'.",
+    "categories": [
+      {
+        "id": "digital-presence",
+        "name": "Digital Presence",
+        "price": 549,
+        "tone": "lav",
+        "icon": "site",
+        "page": "digital-presence.html",
+        "description": "Helping businesses establish, improve and strengthen their digital presence.",
+        "services": [
+          "Business Website Development",
+          "E-commerce Development",
+          "Landing Page Development",
+          "Website Redesign",
+          "Brand Identity Development",
+          "Business Portfolio Development",
+          "Website Maintenance",
+          "Digital Brand Presence"
+        ]
+      },
+      {
+        "id": "business-operations",
+        "name": "Business Operations",
+        "price": 399,
+        "tone": "mint",
+        "icon": "system",
+        "page": "business-operations.html",
+        "description": "Helping businesses improve, manage and automate their everyday business operations.",
+        "services": [
+          "Business Management Systems",
+          "Sales Tracking Systems",
+          "CRM Solutions",
+          "Business Analytics",
+          "Workflow Automation",
+          "Inventory Management",
+          "Business Dashboards",
+          "Business Process Optimisation"
+        ]
+      },
+      {
+        "id": "internal-tools",
+        "name": "Internal Tools",
+        "price": 349,
+        "tone": "butter",
+        "icon": "loop",
+        "page": "products.html#internal",
+        "description": "Developing customised internal software and tools to improve productivity and operational efficiency.",
+        "services": [
+          "Employee Management Tools",
+          "Task Management Systems",
+          "Internal Dashboards",
+          "Team Management Systems",
+          "Reporting Tools",
+          "Custom Internal Applications",
+          "Productivity Tools"
+        ]
+      },
+      {
+        "id": "products",
+        "name": "Products (Software & SaaS)",
+        "short": "Products",
+        "price": 549,
+        "tone": "blush",
+        "icon": "eye",
+        "page": "products.html",
+        "description": "Providing software products, digital solutions and subscription-based tools for businesses and individuals.",
+        "services": [
+          "Business SaaS Products",
+          "Productivity Software",
+          "Automation Tools",
+          "Subscription-based Software",
+          "Custom Software Solutions"
+        ]
+      }
+    ]
   }
 }
