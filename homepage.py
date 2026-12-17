@@ -276,29 +276,8 @@ STEPS = [
 
 
 def approach(h):
-    stops = "".join(
-        f'<span class="pstop" style="--x:{x}%;--y:{y}%">{h.shp(k, c)}</span>' for x, y, k, c in STOPS
-    )
-    steps = "".join(
-        f'<div class="pstep"><div class="pstep-in"><h3>{t}</h3><p>{d}</p></div></div>' for t, d in STEPS
-    )
-    return f"""
-<section class="sec"><div class="wrap">
-  <div class="panel butter">
-    <h2 class="h2" data-kinetic style="max-width:18ch">We understand the business before we build anything.</h2>
-    <div class="ppath" data-draw>
-      <div class="pcol" aria-hidden="true">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <defs><clipPath id="ppclip" clipPathUnits="userSpaceOnUse"><rect class="pclip" x="-5" y="-1" width="110" height="102"/></clipPath></defs>
-          <path class="pp-base" d="M50 0C50 6 50 8 50 12.5C50 24 24 26 24 37.5C24 50 76 50 76 62.5C76 75 30 75 30 87.5C30 95 50 96 50 100" vector-effect="non-scaling-stroke"/>
-          <path class="pp" clip-path="url(#ppclip)" d="M50 0C50 6 50 8 50 12.5C50 24 24 26 24 37.5C24 50 76 50 76 62.5C76 75 30 75 30 87.5C30 95 50 96 50 100" vector-effect="non-scaling-stroke"/>
-        </svg>
-        {stops}
-      </div>
-      {steps}
-    </div>
-  </div>
-</div></section>"""
+    import how
+    return how.render(h)
 
 
 # ---------- Selected work: pastel tiles with illustrative previews ----------

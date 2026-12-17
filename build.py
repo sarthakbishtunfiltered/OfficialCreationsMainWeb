@@ -219,8 +219,8 @@ API_META = f'<meta name="oc-api" content="{esc(API_URL)}">' if API_URL else ""
 
 def page(fname, key, title, desc, body, home=False, shop=False):
     sheet = "" if key in ("book", "checkout") else booking_sheet()
-    extra_css = '<link rel="stylesheet" href="assets/css/home.css">\n' if home else ""
-    extra_js = '<script src="assets/js/home.js" defer></script>\n' if home else ""
+    extra_css = '<link rel="stylesheet" href="assets/css/home.css">\n<link rel="stylesheet" href="assets/css/how.css">\n' if home else ""
+    extra_js = '<script src="assets/js/home.js" defer></script>\n<script src="assets/js/how.js" defer></script>\n' if home else ""
     shop_js = '<script src="assets/js/shop.js" defer></script>\n' if shop else ""
     doc = f"""<!doctype html>
 <html lang="en" class="no-js">
